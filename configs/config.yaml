@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# RetinaNet Training Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# All values can be overridden with CLI arguments in train.py.
+# Keys must match the cfg.get() calls in train.py.
+
+# ── Dataset ──────────────────────────────────────────────────────────────────
+image_dir:  "data/train/images"
+annot_path: "data/train/_annotations.coco.json"
+image_size: 640          # Input image is resized to (image_size × image_size)
+num_classes: 80          # Number of foreground object categories (excl. background)
+
+# ── Dataloader ────────────────────────────────────────────────────────────────
+batch_size:  4
+num_workers: 2           # Parallel data-loading workers (set 0 on Windows if issues)
+
+# ── Training ──────────────────────────────────────────────────────────────────
+epochs:      20
+lr:          1e-4        # Initial learning rate (Adam optimizer)
+weight_decay: 1e-4       # L2 regularization weight
+
+# ── Focal Loss Hyperparameters ────────────────────────────────────────────────
+focal_alpha: 0.25        # α: balancing factor (pos/neg class weight)
+focal_gamma: 2.0         # γ: focusing parameter (down-weights easy negatives)
+
+# ── Checkpointing ─────────────────────────────────────────────────────────────
+checkpoint_dir: "checkpoints"   # Directory to save model checkpoints
+
+# ── Inference Defaults ────────────────────────────────────────────────────────
+score_thresh: 0.3        # Minimum confidence score to keep a prediction
+nms_thresh:   0.5        # IoU threshold for Non-Maximum Suppression
